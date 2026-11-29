@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 class ProfileAvatar extends StatelessWidget {
-  const ProfileAvatar({super.key});
+  final String imagePath;
+
+  const ProfileAvatar({
+    super.key,
+    required this.imagePath,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return const CircleAvatar(
+    return CircleAvatar(
       radius: 20,
-      backgroundImage: AssetImage(
-        'assets/images/profile.jpg',
-      ),
+      backgroundImage: AssetImage(imagePath),
     );
   }
 }

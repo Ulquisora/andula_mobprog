@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:andula_mobprog/constants.dart';
 import 'package:andula_mobprog/screens/newsfeed_screen.dart';
 import 'package:andula_mobprog/widgets/custom_text.dart';
+import 'package:andula_mobprog/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,6 +16,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  final List<String> appBarTitles = [
+    'FandomFusion',
+    'Notifications',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: appBarTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
@@ -31,8 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[
+        children: const [
           NewsfeedScreen(),
+          NotificationScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -64,6 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedIndex = value;
     });
+
     _pageController.jumpToPage(value);
   }
 }

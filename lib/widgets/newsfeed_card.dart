@@ -12,14 +12,18 @@ class NewsfeedCard extends StatelessWidget {
   final String date;
   final int? numOfLikes;
   final bool? hasImage;
+  final String? imagePath;
+  final String profileImage;
 
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
+    required this.profileImage,
     this.numOfLikes,
     this.hasImage,
+    this.imagePath,
   });
 
   @override
@@ -38,7 +42,9 @@ class NewsfeedCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const ProfileAvatar(),
+                ProfileAvatar(
+                  imagePath: profileImage,
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,9 +93,9 @@ class NewsfeedCard extends StatelessWidget {
               height: ScreenUtil().setHeight(5),
             ),
 
-            hasImage == true
-                ? const PostImage(
-                    imagePath: 'assets/images/iron_man.jpg',
+            hasImage == true && imagePath != null
+                ? PostImage(
+                    imagePath: imagePath!,
                   )
                 : const SizedBox.shrink(),
 
@@ -119,7 +125,9 @@ class NewsfeedCard extends StatelessWidget {
 
             Row(
               children: [
-                const ProfileAvatar(),
+                ProfileAvatar(
+                  imagePath: profileImage,
+                ),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
