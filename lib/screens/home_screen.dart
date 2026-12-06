@@ -1,9 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:andula_mobprog/constants.dart';
 import 'package:andula_mobprog/screens/newsfeed_screen.dart';
-import 'package:andula_mobprog/widgets/custom_text.dart';
 import 'package:andula_mobprog/screens/notification_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:andula_mobprog/screens/profile_screen.dart';
+import 'package:andula_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,11 +16,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+
   final PageController _pageController = PageController();
 
   final List<String> appBarTitles = [
     'FandomFusion',
     'Notifications',
+    'Profile',
   ];
 
   @override
@@ -40,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const [
           NewsfeedScreen(),
           NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -50,6 +55,8 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
+        currentIndex: _selectedIndex,
+        selectedItemColor: fbPrimary,
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(
@@ -60,9 +67,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
-        selectedItemColor: fbPrimary,
-        currentIndex: _selectedIndex,
       ),
     );
   }

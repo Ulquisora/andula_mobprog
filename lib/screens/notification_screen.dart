@@ -1,6 +1,6 @@
+import 'package:andula_mobprog/widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:andula_mobprog/widgets/notification.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -19,21 +19,26 @@ class _NotificationScreenState
       width: ScreenUtil().screenWidth,
       child: Column(
         children: const [
-          NotificationWidget(
-  name: 'The Bride',
-  post: 'Revenge List',
-  description: 'Liked your post',
-),
-NotificationWidget(
-  name: 'Bill',
-  post: 'Final Lesson',
-  description: 'Commented on your post',
-),
-NotificationWidget(
-  name: 'Elle Driver',
-  post: 'Hospital Visit',
-  description: 'Shared your post',
-),
+          CustomInfo(
+            name: 'The Bride',
+            post: 'Revenge List',
+            description: 'Liked your post',
+            avatarImage: 'assets/images/bride.jpg',
+          ),
+
+          CustomInfo(
+            name: 'Bill',
+            post: 'Final Lesson',
+            description: 'Commented on your post',
+            avatarImage: 'assets/images/bill.jpg',
+          ),
+
+          CustomInfo(
+            name: 'Elle Driver',
+            post: 'Hospital Visit',
+            description: 'Shared your post',
+            avatarImage: 'assets/images/bride.jpg',
+          ),
 
           Divider(),
         ],

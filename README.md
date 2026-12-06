@@ -28,3 +28,11 @@ Another challenge was asset loading errors caused by missing image files and inc
 I also implemented a dynamic AppBar title that changes based on the selected page and changed the application name from "Facebook Replication" to "FandomFusion." Finally, I customized the color palette to a dark theme with black and maroon accents in order to give the application a unique appearance that matches the overall theme.
 
 Overall, the enhancements improved the functionality, appearance, and maintainability of the application while demonstrating the use of reusable widgets, dynamic content, asset management, and Flutter user interface customization.
+
+
+
+Lab Activity 3A: Discussion
+For this laboratory activity, I integrated multiple reusable widgets into a Profile Screen in Flutter. I used widgets such as CustomButton, CustomInfo, and PostCard to organize the user interface and improve code reusability. These widgets were incorporated into different tabs using TabBar and TabBarView, allowing users to view posts, personal information, and photos within a single screen.
+One challenge I encountered was ensuring that all widget files were properly connected after renaming and creating new files. Some classes and imports had to be updated to match the new file names. I solved this by checking the project structure and updating the import statements accordingly.
+Another challenge was working with images from different sources and ensuring that the correct image paths were used. I addressed this by organizing image assets properly and verifying that all assets were declared in the project configuration.
+This activity improved my understanding of Flutter layout widgets, widget reusability, navigation, and project organization. It also helped me gain experience in building a structured profile screen using TabBar, GridView, Row, Column, and Stack widgets.

@@ -1,12 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:andula_mobprog/constants.dart';
 import 'package:andula_mobprog/widgets/custom_text.dart';
 import 'package:andula_mobprog/widgets/post_action_button.dart';
 import 'package:andula_mobprog/widgets/post_image.dart';
 import 'package:andula_mobprog/widgets/profile_avatar.dart';
-import 'package:flutter/material.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -15,7 +16,7 @@ class NewsfeedCard extends StatelessWidget {
   final String? imagePath;
   final String profileImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -28,15 +29,10 @@ class NewsfeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenUtilSp = ScreenUtil().setSp(10);
-    final screenUtilWidth = ScreenUtil().setWidth(10);
-    final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
-    final screenUtilIconSize = ScreenUtil().setSp(15);
-
     return Card(
-      margin: EdgeInsets.all(screenUtilSp),
+      margin: EdgeInsets.all(10.sp),
       child: Padding(
-        padding: EdgeInsets.all(screenUtilSp),
+        padding: EdgeInsets.all(10.sp),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -45,13 +41,13 @@ class NewsfeedCard extends StatelessWidget {
                 ProfileAvatar(
                   imagePath: profileImage,
                 ),
-                SizedBox(width: screenUtilWidth),
+                SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
                       text: userName,
-                      fontSize: screenUtilFontUserNameSize,
+                      fontSize: 15.sp,
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                     ),
@@ -59,16 +55,14 @@ class NewsfeedCard extends StatelessWidget {
                       children: [
                         CustomText(
                           text: date,
-                          fontSize: ScreenUtil().setSp(12),
+                          fontSize: 12.sp,
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
+                        SizedBox(width: 3.w),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
-                          size: screenUtilIconSize,
+                          size: 15.sp,
                         ),
                       ],
                     ),
@@ -79,19 +73,15 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
 
-            SizedBox(
-              height: ScreenUtil().setHeight(5),
-            ),
+            SizedBox(height: 5.h),
 
             CustomText(
               text: postContent,
-              fontSize: ScreenUtil().setSp(12),
+              fontSize: 12.sp,
               color: Colors.black,
             ),
 
-            SizedBox(
-              height: ScreenUtil().setHeight(5),
-            ),
+            SizedBox(height: 5.h),
 
             hasImage == true && imagePath != null
                 ? PostImage(
@@ -104,7 +94,7 @@ class NewsfeedCard extends StatelessWidget {
               children: [
                 PostActionButton(
                   icon: Icons.thumb_up,
-                  text: numOfLikes.toString(),
+                  text: (numOfLikes ?? 0).toString(),
                   color: fbPrimary,
                   onPressed: () {},
                 ),
@@ -128,45 +118,33 @@ class NewsfeedCard extends StatelessWidget {
                 ProfileAvatar(
                   imagePath: profileImage,
                 ),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
-                Container(
-                  padding: EdgeInsets.fromLTRB(
-                    ScreenUtil().setWidth(10),
-                    0,
-                    0,
-                    0,
-                  ),
-                  alignment: Alignment.centerLeft,
-                  height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(330),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(
-                        ScreenUtil().setSp(10),
-                      ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Container(
+                    height: 25.h,
+                    padding: EdgeInsets.only(left: 10.w),
+                    alignment: Alignment.centerLeft,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(10.r),
                     ),
-                  ),
-                  child: CustomText(
-                    text: 'Write a comment...',
-                    fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: 11.sp,
+                      color: Colors.grey,
+                    ),
                   ),
                 ),
               ],
             ),
 
-            SizedBox(
-              height: ScreenUtil().setHeight(10),
-            ),
+            SizedBox(height: 10.h),
 
             CustomText(
               text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
+              fontSize: 12.sp,
               color: Colors.black,
+              fontWeight: FontWeight.bold,
             ),
           ],
         ),
