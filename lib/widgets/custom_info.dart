@@ -1,58 +1,104 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:andula_mobprog/constants.dart';
+import 'package:andula_mobprog/screens/detail_screen.dart';
 import 'package:andula_mobprog/widgets/custom_text.dart';
 
 class CustomInfo extends StatelessWidget {
-  final String name;
-  final String post;
-  final String description;
-  final String avatarImage;
-
   const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    required this.avatarImage,
+    this.avatarImage,
+    this.icon = const Icon(Icons.person),
+    this.date = '',
+    this.numOfLikes = 0,
+    this.atProfiles = false,
+    this.imageUrl = '',
   });
+
+  final String? avatarImage;
+  final String name;
+  final String post;
+  final String description;
+  final Icon icon;
+  final String date;
+  final int numOfLikes;
+  final bool atProfiles;
+  final String imageUrl;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(15.sp),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 25.r,
-            backgroundImage: AssetImage(avatarImage),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
+      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+      child: InkWell(
+        onTap: () {
+          if (atProfiles) {
+            print('Navigating to profile of $name');
+          } else {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: post,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: imageUrl,
+                  profileImageUrl: avatarImage ?? '',
+                ),
+              ),
+            );
+          }
+        },
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: ScreenUtil().setSp(25),
+              backgroundImage: avatarImage != null
+                  ? AssetImage(avatarImage!)
+                  : null,
+              child: avatarImage == null
+                  ? const Icon(Icons.person)
+                  : null,
+            ),
+
+            SizedBox(
+              width: ScreenUtil().setSp(10),
+            ),
+
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomText(
                   text: name,
-                  fontSize: 18.sp,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: fbDarkPrimary,
+                  fontWeight: FontWeight.w800,
                 ),
+
                 CustomText(
-                  text: post,
-                  fontSize: 13.sp,
-                  color: Colors.black,
+                  text: 'Posted: $post',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: fbDarkPrimary,
                 ),
+
                 CustomText(
                   text: description,
-                  fontSize: 12.sp,
-                  color: Colors.grey,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: fbDarkPrimary,
+                  fontStyle: FontStyle.italic,
                 ),
               ],
             ),
-          ),
-          const Icon(Icons.more_horiz),
-        ],
+
+            const Spacer(),
+
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
